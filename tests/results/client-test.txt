@@ -1,0 +1,11 @@
+Client test, 2026-12-23 22:30:00
+
+PASS  Proxmox web panel opens over HTTPS
+PASS  web01 is published on port 8080
+PASS  docker01 is published on port 8081
+PASS  SSH to the Proxmox host answers
+PASS  Backup server port is not published
+PASS  web01 cannot be reached directly
+PASS  Backup server cannot be reached directly
+
+7 passed, 0 failed

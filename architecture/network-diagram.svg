@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1200" height="700" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="600" fill="#1f2933">Network</text>
+<g stroke="#9aa5b1" stroke-width="1.5" fill="#f5f7fa"><rect x="60" y="80" width="300" height="84" rx="8"/><rect x="840" y="80" width="300" height="84" rx="8"/></g>
+<text x="80" y="112" font-size="17" font-weight="600" fill="#1f2933">Windows PC</text><text x="80" y="140" font-size="15" fill="#3e4c59">192.168.56.1, Host-Only</text>
+<text x="860" y="112" font-size="17" font-weight="600" fill="#1f2933">Internet</text><text x="860" y="140" font-size="15" fill="#3e4c59">VirtualBox NAT, outbound only</text>
+<rect x="60" y="240" width="1080" height="190" rx="10" fill="#fff" stroke="#e57000" stroke-width="2.5"/>
+<text x="380" y="274" font-size="18" font-weight="600" fill="#b45300">PVE01: router and firewall between the networks</text>
+<g stroke="#9aa5b1" stroke-width="1.5" fill="#fdf3ea"><rect x="84" y="296" width="250" height="52" rx="6"/><rect x="864" y="296" width="250" height="52" rx="6"/><rect x="84" y="364" width="1030" height="48" rx="6"/></g>
+<g font-size="15" fill="#1f2933"><text x="100" y="328">vmbr0: 192.168.56.40</text><text x="880" y="328">nic1: DHCP, masquerade</text>
+<text x="100" y="394">vmbr1: VLAN-aware bridge, gateways 10.20.20.1 (VLAN 20) and 10.10.10.1 (VLAN 10)</text></g>
+<g stroke-width="2" fill="none"><g stroke="#2f6f9f"><path d="M210 164V290"/></g><g stroke="#52606d"><path d="M990 296V170"/></g><g stroke="#2f6f9f"><path d="M400 412V484"/></g><g stroke="#6b4fa0"><path d="M970 412V484"/></g></g>
+<path d="M205 284h10l-5 10z" fill="#2f6f9f"/><path d="M985 176h10l-5-10z" fill="#52606d"/>
+<text x="224" y="194" font-size="14.5" fill="#3e4c59">8006 panel, 22 SSH, 8080 to web01, 8081 to docker01</text>
+<rect x="60" y="490" width="700" height="150" rx="10" fill="#eef4fb" stroke="#2f6f9f" stroke-width="1.8"/>
+<rect x="840" y="490" width="300" height="150" rx="10" fill="#f1eefb" stroke="#6b4fa0" stroke-width="1.8"/>
+<text x="84" y="522" font-size="17" font-weight="600" fill="#1f2933">VLAN 20, servers: 10.20.20.0/24</text>
+<text x="860" y="522" font-size="17" font-weight="600" fill="#1f2933">VLAN 10, backup: 10.10.10.0/24</text>
+<g fill="#fff" stroke="#9aa5b1" stroke-width="1.5"><rect x="84" y="544" width="200" height="74" rx="6"/><rect x="306" y="544" width="200" height="74" rx="6"/><rect x="528" y="544" width="200" height="74" rx="6"/><rect x="864" y="544" width="200" height="74" rx="6"/></g>
+<g font-size="15.5" font-weight="600" fill="#1f2933"><text x="100" y="574">web01</text><text x="322" y="574">docker01</text><text x="544" y="574">vm01</text><text x="880" y="574">pbs01</text></g>
+<g font-size="14.5" fill="#3e4c59"><text x="100" y="600">10.20.20.10</text><text x="322" y="600">10.20.20.20</text><text x="544" y="600">10.20.20.30</text><text x="880" y="600">10.10.10.10</text></g>
+<path d="M764 565H836" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M791 556l18 18M809 556l-18 18" stroke="#c0392b" stroke-width="3"/>
+<text x="768" y="466" font-size="14.5" fill="#c0392b">blocked</text><path d="M795 474V548" stroke="#c0392b" stroke-width="1"/>
+<text x="60" y="676" font-size="14.5" fill="#3e4c59">Guests also cannot open connections to the panel, to SSH on PVE01 or to the management network.</text>
+</svg>

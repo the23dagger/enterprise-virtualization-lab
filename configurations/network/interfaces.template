@@ -1,0 +1,38 @@
+# Written by scripts/setup/01-network.sh
+auto lo
+iface lo inet loopback
+
+iface @MGMT_NIC@ inet manual
+
+# Management: web panel and SSH, reachable only from the Windows host
+auto vmbr0
+iface vmbr0 inet static
+    address @MGMT_IP@
+    bridge-ports @MGMT_NIC@
+    bridge-stp off
+    bridge-fd 0
+
+# Uplink: VirtualBox NAT, outbound only
+auto @WAN_NIC@
+iface @WAN_NIC@ inet dhcp
+
+# Guest network: no physical port, guests are separated by VLAN tag
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    bridge-vids 2-4094
+
+# Gateways for VLAN 10 (backup/management) and VLAN 20 (servers)
+auto vmbr1.10
+iface vmbr1.10 inet static
+    address 10.10.10.1/24
+
+auto vmbr1.20
+iface vmbr1.20 inet static
+    address 10.20.20.1/24
+    post-up /usr/local/sbin/lab-firewall @WAN_NIC@
+
+source /etc/network/interfaces.d/*

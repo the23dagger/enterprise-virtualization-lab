@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1200" height="760" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="600" fill="#1f2933">Infrastructure</text>
+<g fill="none" stroke="#9aa5b1" stroke-width="1.5">
+<rect x="40" y="70" width="1120" height="650" rx="10" fill="#f7f9fb"/>
+<rect x="80" y="180" width="1040" height="510" rx="10" fill="#ffffff" stroke="#e57000" stroke-width="2.5"/>
+</g>
+<text x="64" y="102" font-size="18" font-weight="600" fill="#1f2933">Windows 11 PC</text>
+<text x="64" y="128" font-size="15" fill="#52606d">VirtualBox 7.2, 8 cores, 16 GB RAM. Web browser and SSH client for management.</text>
+<text x="64" y="150" font-size="15" fill="#52606d">Host-Only network 192.168.56.0/24</text>
+<text x="104" y="214" font-size="19" font-weight="600" fill="#b45300">PVE01: Proxmox VE 9.3</text>
+<text x="104" y="238" font-size="15" fill="#52606d">1 vCPU, 5 GB RAM, web panel on https://192.168.56.40:8006</text>
+<g stroke="#9aa5b1" stroke-width="1.5" fill="#eef4fb">
+<rect x="104" y="264" width="232" height="190" rx="8"/><rect x="356" y="264" width="232" height="190" rx="8"/>
+<rect x="608" y="264" width="232" height="190" rx="8"/><rect x="860" y="264" width="232" height="190" rx="8" fill="#f1eefb"/></g>
+<g font-size="17" font-weight="600" fill="#1f2933"><text x="122" y="294">web01</text><text x="374" y="294">docker01</text><text x="626" y="294">vm01</text><text x="878" y="294">pbs01</text></g>
+<g font-size="14.5" fill="#3e4c59">
+<text x="122" y="320">CT 102, LXC container</text><text x="122" y="344">Ubuntu 24.04</text><text x="122" y="368">Nginx, SSH</text><text x="122" y="392">512 MB RAM, 6 GB disk</text><text x="122" y="430" font-weight="600">VLAN 20</text>
+<text x="374" y="320">CT 103, LXC container</text><text x="374" y="344">Ubuntu 24.04</text><text x="374" y="368">Docker, Nginx container</text><text x="374" y="392">1024 MB RAM, 12 GB disk</text><text x="374" y="430" font-weight="600">VLAN 20</text>
+<text x="626" y="320">VM 110, virtual machine</text><text x="626" y="344">Debian 13, cloud-init</text><text x="626" y="368">Software emulation</text><text x="626" y="392">512 MB RAM, 3 GB disk</text><text x="626" y="430" font-weight="600">VLAN 20</text>
+<text x="878" y="320">CT 104, LXC container</text><text x="878" y="344">Debian 13</text><text x="878" y="368">Proxmox Backup Server 4.2</text><text x="878" y="392">768 MB RAM, 8 GB disk</text><text x="878" y="430" font-weight="600">VLAN 10</text></g>
+<g stroke="#9aa5b1" stroke-width="1.5" fill="#f5f7fa"><rect x="104" y="560" width="736" height="104" rx="8"/><rect x="860" y="560" width="232" height="104" rx="8" fill="#f1eefb"/></g>
+<text x="122" y="590" font-size="16" font-weight="600" fill="#1f2933">System disk, 64 GB</text>
+<text x="122" y="616" font-size="14.5" fill="#3e4c59">local: ISO images, templates, weekly backup of pbs01</text>
+<text x="122" y="640" font-size="14.5" fill="#3e4c59">local-lvm: thin-provisioned guest disks and snapshots</text>
+<text x="878" y="590" font-size="16" font-weight="600" fill="#1f2933">Backup disk, 32 GB</text>
+<text x="878" y="616" font-size="14.5" fill="#3e4c59">Datastore "lab", ext4</text><text x="878" y="640" font-size="14.5" fill="#3e4c59">Deduplicated, verified</text>
+<g stroke="#52606d" stroke-width="1.8" fill="none"><path d="M220 454V556"/><path d="M472 454V556"/><path d="M724 454V556"/><path d="M976 454V556"/></g>
+<g fill="#52606d"><path d="M215 550h10l-5 10z"/><path d="M467 550h10l-5 10z"/><path d="M719 550h10l-5 10z"/><path d="M971 550h10l-5 10z"/></g>
+<text x="484" y="512" font-size="14.5" fill="#52606d">guest disks</text><text x="988" y="512" font-size="14.5" fill="#52606d">backups</text>
+</svg>

@@ -1,0 +1,4 @@
+# Installed as /etc/cron.d/lab-reports
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/15 * * * * root system-monitor.sh >> /var/log/lab-monitor.log 2>&1
+0 7 * * *    root backup-report.sh  >> /var/log/lab-backup-report.log 2>&1

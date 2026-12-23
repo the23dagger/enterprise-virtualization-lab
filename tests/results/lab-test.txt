@@ -1,0 +1,53 @@
+Lab test, 2026-12-23 22:29:57, pve-manager/9.3.1/4cbab754a7da645d
+
+[Platform]
+PASS  Web panel answers on 8006
+PASS  Service pveproxy is active
+PASS  Service pvedaemon is active
+PASS  Service pvestatd is active
+PASS  Service pvescheduler is active
+PASS  No failed systemd units
+PASS  apt works without a subscription
+
+[Guests]
+PASS  CT 102 is running
+PASS  CT 102 is unprivileged
+PASS  CT 103 is running
+PASS  CT 103 is unprivileged
+PASS  CT 104 is running
+PASS  CT 104 is unprivileged
+PASS  VM 110 is running
+PASS  VM 110 accepts a key login and runs a command
+
+[Network]
+PASS  vmbr1 is VLAN aware
+PASS  web01 reaches docker01 in the same VLAN
+PASS  docker01 reaches web01 in the same VLAN
+PASS  vm01 answers ping from web01
+PASS  web01 reaches the internet by name
+PASS  pbs01 reaches the internet by name
+PASS  web01 cannot open the backup server
+PASS  docker01 cannot open the backup server
+PASS  CT 102 can ping its gateway
+PASS  CT 102 cannot open the Proxmox panel
+PASS  CT 104 can ping its gateway
+PASS  CT 104 cannot open the Proxmox panel
+PASS  The host can open the backup server
+
+[Services]
+PASS  web01 serves its page
+PASS  docker01 serves its page
+PASS  The Nginx container is healthy
+PASS  The container restarts by itself
+PASS  The Docker volume exists
+
+[Storage and backup]
+PASS  Storage local is active
+PASS  Storage local-lvm is active
+PASS  Storage pbs01 is active
+PASS  Backups are on their own disk
+PASS  Nightly backup job is enabled
+PASS  Every guest has a recent backup
+PASS  The backup token cannot administer the server
+
+40 passed, 0 failed

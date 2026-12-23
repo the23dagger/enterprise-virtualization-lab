@@ -1,0 +1,8 @@
+# Installed as /etc/logrotate.d/lab-reports
+/var/log/lab-monitor.log /var/log/lab-backup-report.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}

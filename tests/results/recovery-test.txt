@@ -1,0 +1,12 @@
+Recovery drill, 2026-12-23 22:21:01
+[A1] Snapshot, damage, rollback
+PASS  website is down after the damage
+PASS  website is back after the rollback
+[A2] Backup, total loss, restore
+PASS  web01 is gone
+PASS  web01 restored from pbs01:backup/ct/102/2026-12-23T19:23:13Z, website back after 24 s
+[B] Restore vm01 as VM 911 and boot it
+PASS  restored from pbs01:backup/vm/110/2026-12-23T19:19:54Z
+PASS  restored VM boots to the login prompt
+
+Drill passed

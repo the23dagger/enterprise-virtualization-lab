@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:stable
+    container_name: lab-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - nginx-logs:/var/log/lab
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  nginx-logs:
